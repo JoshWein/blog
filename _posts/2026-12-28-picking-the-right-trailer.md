@@ -95,7 +95,7 @@ const PROMO_CLIP = new RegExp(
     ")|\\s+(?:is\\s+)?coming\\W+soon\\b(?!\\W+(?:to|in|on)\\b))\\b", "i");
 {% endhighlight %}
 
-The last line is for "Trailer Coming Soon" clips, and it's pickier than the rest on purpose, since "coming soon" shows up in real trailer names too. It only counts when nothing but spaces sits between "trailer" and "coming", so "Official Trailer \| Coming Soon" stays a trailer, and it doesn't count when "soon" is followed by "to", "in" or "on", because "Official Trailer Coming Soon to Theaters" is about the movie coming, not the trailer.
+The last line is for "Trailer Coming Soon" clips, and it's pickier than the rest on purpose, since "coming soon" shows up in real trailer names too. It only counts when nothing but spaces (or an "is") sits between "trailer" and "coming", so "Official Trailer \| Coming Soon" stays a trailer, and it doesn't count when "soon" is followed by "to", "in" or "on", because "Official Trailer Coming Soon to Theaters" is about the movie coming, not the trailer.
 
 The movie's own title also gets cut out of the video name before checking, so a movie with "Tomorrow" or "Friday" in its name can't trip it. I'm not going to pretend that regex is pretty, but it reads top to bottom as a list of the ways studios announce trailers, which is probably the best I can hope for (until a studio invents a new way to say "tomorrow").
 
