@@ -86,14 +86,16 @@ So those get thrown out completely. The trick is matching them without throwing 
 {% highlight js %}
 const DAY = "(?:mon|tues|wednes|thurs|fri|satur|sun)day";
 const PROMO_CLIP = new RegExp(
-    "\\b(?:trailers?|teasers?)\\b\\W+(?:" +
+    "\\b(?:trailers?|teasers?)\\b(?:\\W+(?:" +
         "(?:drops?|dropping|arrives?|out|lands?|premieres?|debuts?)\\W+(?:tomorrow|tonight|today|soon|this\\W+week|(?:on\\W+)?" + DAY + ")" +
         "|coming\\W+(?:tomorrow|tonight|this\\W+week|(?:on\\W+)?" + DAY + ")" +
         "|tomorrow|tonight|soon|(?:on\\W+)?" + DAY +
         "|in\\W+\\d+\\W+(?:days?|hours?)" +
         "|reveal|announcement|countdown" +
-    ")\\b", "i");
+    ")|\\s+(?:is\\s+)?coming\\W+soon\\b(?!\\W+(?:to|in|on)\\b))\\b", "i");
 {% endhighlight %}
+
+The last line is for "Trailer Coming Soon" clips, and it's pickier than the rest on purpose, since "coming soon" shows up in real trailer names too. It only counts when nothing but spaces (or an "is") sits between "trailer" and "coming", so "Official Trailer \| Coming Soon" stays a trailer, and it doesn't count when "soon" is followed by "to", "in" or "on", because "Official Trailer Coming Soon to Theaters" is about the movie coming, not the trailer.
 
 The movie's own title also gets cut out of the video name before checking, so a movie with "Tomorrow" or "Friday" in its name can't trip it. I'm not going to pretend that regex is pretty, but it reads top to bottom as a list of the ways studios announce trailers, which is probably the best I can hope for (until a studio invents a new way to say "tomorrow").
 
