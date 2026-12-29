@@ -8,7 +8,7 @@ description: 'Chrome stopped running Manifest V2 extensions in 2025, and my 2016
 
 Back in March 2016 I wrote a Chrome extension called [bootify](https://github.com/JoshWein/bootify). It does one silly thing: click the icon and it drops Bootstrap's CSS onto whatever page you're on, so a plain old HTML page suddenly looks like it was built in 2016 (which, at the time, was a compliment). You can also save a list of sites and it styles them automatically when they load.
 
-It sat untouched for almost ten years, and at some point Chrome quietly stopped running it. When I [cleaned up my old side projects]({{ site.baseurl }}{% post_url 2026-11-21-multi-agent-workflows %}) last month, bootify wasn't just outdated, it didn't run at all. It was a Manifest V2 extension, and Chrome doesn't run those anymore.
+It sat untouched for almost ten years, and at some point Chrome quietly stopped running it. When I [cleaned up my old side projects]({{ site.baseurl }}{% post_url 2026-11-21-multi-agent-workflows %}) in November, bootify wasn't just outdated, it didn't run at all. It was a Manifest V2 extension, and Chrome doesn't run those anymore.
 
 The port itself was small. I had an agent do it, and not counting the bundled CSS the diff touched about a hundred lines. But there were a few things in there worth writing down, including a bug that had been in the extension since 2016. This is a short, practical walkthrough of what changed, in roughly the order you'd hit it if you were porting your own extension.
 
