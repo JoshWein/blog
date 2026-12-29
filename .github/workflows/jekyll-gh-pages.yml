@@ -9,6 +9,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Rebuilds daily so posts dated in the future go live on their date
+  # (Jekyll skips future-dated posts at build time). 13:00 UTC = 8 AM Eastern.
+  schedule:
+    - cron: "0 13 * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
